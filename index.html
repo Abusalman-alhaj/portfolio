@@ -693,7 +693,32 @@ footer{
 
 :root{--muted:#91a6bd}.js-ready *{cursor:auto!important}a,button{cursor:pointer!important}.stat-n{font-size:clamp(30px,5vw,66px)}.proj-desc,.exp-ul li,.proj-feats li{font-size:13px}.proj-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}section{scroll-margin-top:80px}a:focus-visible{outline:2px solid var(--green);outline-offset:4px}.nav-links{gap:20px}.nav-logo{font-size:23px}@media(max-width:960px){.nav-links{display:flex;gap:10px;flex-wrap:wrap}.nav-links li:not(:last-child){display:none}.hero{min-height:auto}.feat-caps{grid-template-columns:1fr}.sh{flex-wrap:wrap}.sh-sub{margin-left:0}.skills-grid{grid-template-columns:1fr}.cl-val{overflow-wrap:anywhere}.stat{padding:18px 8px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.r{opacity:1!important;transform:none!important}}.stat-n:has(.exp-years){font-size:clamp(22px,3vw,42px);line-height:1.15}
 </style>
-</head>
+
+<style id="design-fixes">
+/* Even grids: no orphan cards */
+@media(min-width:961px){
+  .proj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #skills .skills-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #skills .sk-card{grid-column:span 2}
+  #skills .sk-card:nth-child(n+4){grid-column:span 3}
+  #education .skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Bullets start at the top of every card */
+.proj-feats{margin-top:16px}
+/* Label tiles instead of identical icons */
+.proj-ico{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;letter-spacing:1px;color:var(--green)}
+/* Larger small text */
+.pt{font-size:11px}
+.tag{font-size:12px}
+.stat-l{font-size:11px}
+.sh-num{font-size:11px}
+.sk-cat{font-size:11px}
+@media(max-width:960px){
+  #skills .skills-grid,#education .skills-grid{grid-template-columns:1fr}
+  #skills .sk-card,#skills .sk-card:nth-child(n+4){grid-column:auto}
+}
+</style>
+<style>.cl-ico{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;color:var(--green);letter-spacing:.5px}</style></head>
 <body>
 <div id="cur-dot"></div>
 <div id="cur-ring"></div>
@@ -716,9 +741,9 @@ footer{
 <div class="avail-bar">
 <span class="pill"><span class="dot"></span> Available Now</span>
 <span class="avail-sep">|</span>
-<span>🌍 Available Worldwide</span>
+<span>Open to Relocation</span>
 <span class="avail-sep">|</span>
-<span>Visa Sponsorship Required Where Applicable</span>
+<span>Sponsorship Required</span>
 <span class="avail-sep">|</span>
 <span>Based in India</span>
 </div>
@@ -731,11 +756,11 @@ footer{
 <ul class="hero-checklist"><li><span class="chk">✔</span><span><strong><span class="exp-years">3 years 10 months</span></strong> of professional software engineering experience</span></li><li><span class="chk">✔</span><span>Agentic AI workflows with <strong>LangGraph, RAG and MCP</strong></span></li><li><span class="chk">✔</span><span>Production Python backends, OCR pipelines and cloud deployment</span></li><li><span class="chk">✔</span><span>Independent creator of <strong>Twinle — 1,000+ users</strong></span></li><li><span class="chk">✔</span><span>Based in India · Open to international relocation</span></li></ul>
 <div class="hero-actions">
 <a class="btn-prim" href="#projects">↗ View Projects</a>
-<a class="btn-sec" href="https://github.com/Abusalman-alhaj" rel="noopener noreferrer" target="_blank">⚙ GitHub</a>
+<a class="btn-sec" href="https://github.com/Abusalman-alhaj" rel="noopener noreferrer" target="_blank">GitHub</a>
 <a class="btn-sec" download="" href="/AbusalmanAlhaj.pdf">
         ↓ Resume
       </a>
-<a class="btn-sec" href="#contact">✉ Contact</a>
+<a class="btn-sec" href="#contact">Contact</a>
 </div>
 </div>
 <div class="hero-right">
@@ -765,7 +790,7 @@ footer{
 </div>
 </div>
 <div class="reloc-badge">
-<div class="reloc-flag">🌍</div>
+<div class="reloc-flag">&rarr;</div>
 <div class="reloc-label">Available Worldwide</div>
 <div class="reloc-detail">Based in India · Open to relocation · Visa sponsorship required where applicable</div>
 </div>
@@ -870,9 +895,9 @@ footer{
 <ul class="exp-ul"><li>Build Python and FastAPI backends, REST APIs and PaddleOCR training pipelines; train and deploy models on AWS SageMaker, GCP and Azure.</li><li>Design multi-tenant applications with RBAC and organization workflows using SQL and MongoDB.</li><li>Develop AI chatbots, customer-support automation, Solidity smart contracts and React / React Native applications.</li></ul>
 </div>
 </div>
-<h3 class="proj-name" style="margin:20px 0">Company projects</h3><div class="proj-grid"><article class="proj-card r"><div class="proj-top"><div class="proj-ico">⚙</div></div><div class="proj-body"><h3 class="proj-name">Demiguard</h3><p class="proj-desc">Serverless licensing and template security for Cardamom.</p><div class="proj-tags"><span class="pt">Python</span><span class="pt">AWS Lambda</span><span class="pt">Encryption</span></div><ul class="proj-feats"><li>User authentication and licence validation</li><li>Per-client template entitlements, encryption and renewal handling</li></ul></div></article><article class="proj-card r"><div class="proj-top"><div class="proj-ico">⚙</div></div><div class="proj-body"><h3 class="proj-name">Cardamom</h3><p class="proj-desc">Multi-tenant PVC ID card design and printing platform.</p><div class="proj-tags"><span class="pt">Python</span><span class="pt">FastAPI</span><span class="pt">PostgreSQL</span></div><ul class="proj-feats"><li>Own backend architecture, template management and RBAC</li><li>Designed relational schema and optimized card issuance and print-job queries</li></ul></div></article><article class="proj-card r"><div class="proj-top"><div class="proj-ico">⚙</div></div><div class="proj-body"><h3 class="proj-name">TurboDocket</h3><p class="proj-desc">Blockchain document storage and access management.</p><div class="proj-tags"><span class="pt">Python</span><span class="pt">FastAPI</span><span class="pt">Solidity</span><span class="pt">Ethereum</span></div><ul class="proj-feats"><li>Built blockchain backend and smart contracts</li><li>Synced on-chain events and designed document-sharing permissions</li><li>Built AI customer-service chatbot</li></ul></div></article><article class="proj-card r"><div class="proj-top"><div class="proj-ico">⚙</div></div><div class="proj-body"><h3 class="proj-name">Company mobile applications</h3><p class="proj-desc">TurboDocket, Aagaram and Snug Drive.</p><div class="proj-tags"><span class="pt">React Native</span><span class="pt">Expo</span><span class="pt">Python</span></div><ul class="proj-feats"><li>Blockchain document vault</li><li>Food-ordering app and Python backend</li><li>Pothole detection using sensor vibration data</li></ul></div></article></div></section>
+<h3 class="proj-name" style="margin:20px 0">Company projects</h3><div class="proj-grid"><article class="proj-card r"><div class="proj-top"><div class="proj-ico">DG</div></div><div class="proj-body"><h3 class="proj-name">Demiguard</h3><p class="proj-desc">Serverless licensing and template security for Cardamom.</p><div class="proj-tags"><span class="pt">Python</span><span class="pt">AWS Lambda</span><span class="pt">Encryption</span></div><ul class="proj-feats"><li>User authentication and licence validation</li><li>Per-client template entitlements, encryption and renewal handling</li></ul></div></article><article class="proj-card r"><div class="proj-top"><div class="proj-ico">CD</div></div><div class="proj-body"><h3 class="proj-name">Cardamom</h3><p class="proj-desc">Multi-tenant PVC ID card design and printing platform.</p><div class="proj-tags"><span class="pt">Python</span><span class="pt">FastAPI</span><span class="pt">PostgreSQL</span></div><ul class="proj-feats"><li>Own backend architecture, template management and RBAC</li><li>Designed relational schema and optimized card issuance and print-job queries</li></ul></div></article><article class="proj-card r"><div class="proj-top"><div class="proj-ico">TD</div></div><div class="proj-body"><h3 class="proj-name">TurboDocket</h3><p class="proj-desc">Blockchain document storage and access management.</p><div class="proj-tags"><span class="pt">Python</span><span class="pt">FastAPI</span><span class="pt">Solidity</span><span class="pt">Ethereum</span></div><ul class="proj-feats"><li>Built blockchain backend and smart contracts</li><li>Synced on-chain events and designed document-sharing permissions</li><li>Built AI customer-service chatbot</li></ul></div></article><article class="proj-card r"><div class="proj-top"><div class="proj-ico">RN</div></div><div class="proj-body"><h3 class="proj-name">Company mobile applications</h3><p class="proj-desc">TurboDocket, Aagaram and Snug Drive.</p><div class="proj-tags"><span class="pt">React Native</span><span class="pt">Expo</span><span class="pt">Python</span></div><ul class="proj-feats"><li>Blockchain document vault</li><li>Food-ordering app and Python backend</li><li>Pothole detection using sensor vibration data</li></ul></div></article></div></section>
 <!-- PROJECTS -->
-<section id="projects"><div class="sh r"><span class="sh-num">03</span><div class="sh-line"></div><h2 class="sh-title">Independent AI &amp; backend projects</h2></div><div class="proj-grid"><article class="proj-card r"><div class="proj-top"><div class="proj-ico">⚙</div></div><div class="proj-body"><h3 class="proj-name">AI Job Hunting Copilot</h3><p class="proj-desc">Coordinator-led multi-agent job search platform.</p><div class="proj-tags"><span class="pt">LangGraph</span><span class="pt">FastAPI</span><span class="pt">Celery</span><span class="pt">pgvector</span><span class="pt">Redis</span></div><ul class="proj-feats"><li>Specialized agents for job search, resume tailoring, scoring, research and interview preparation</li><li>Multi-provider LLM routing with fallback and SSE streaming</li><li>Background collection, JWT/RBAC and evidence-based resume generation</li></ul></div></article><article class="proj-card r"><div class="proj-top"><div class="proj-ico">⚙</div><a class="proj-live" href="https://github.com/Abusalman-alhaj/mcp-guardian" rel="noopener noreferrer" target="_blank">GitHub ↗</a></div><div class="proj-body"><h3 class="proj-name">MCP Guardian</h3><p class="proj-desc">Human-in-the-loop approval proxy for MCP tool calls.</p><div class="proj-tags"><span class="pt">Python</span><span class="pt">asyncio</span><span class="pt">PySide6</span><span class="pt">MCP</span></div><ul class="proj-feats"><li>Local stdio proxy with explicit Allow or Block decisions</li><li>JSON-RPC request matching using asyncio futures</li><li>Fail-closed timeout and shutdown; append-only JSONL audit log</li></ul></div></article><article class="proj-card r"><div class="proj-top"><div class="proj-ico">⚙</div><a class="proj-live" href="https://github.com/Abusalman-alhaj/ai-first-crm-hcp" rel="noopener noreferrer" target="_blank">GitHub ↗</a></div><div class="proj-body"><h3 class="proj-name">AI-First CRM — HCP Interaction System</h3><p class="proj-desc">Conversational CRM for healthcare professional interactions.</p><div class="proj-tags"><span class="pt">LangGraph</span><span class="pt">FastAPI</span><span class="pt">Groq</span><span class="pt">PostgreSQL</span><span class="pt">React</span></div><ul class="proj-feats"><li>Five agent tools for logging, editing, summaries, next actions and reminders</li><li>Intent detection and structured extraction with read-only React UI</li></ul></div></article><article class="proj-card r"><div class="proj-top"><div class="proj-ico">⚙</div><a class="proj-live" href="https://hireme-75o8.onrender.com/docs" rel="noopener noreferrer" target="_blank">Live API ↗</a></div><div class="proj-body"><h3 class="proj-name">HireMe API</h3><p class="proj-desc">Job application management backend.</p><div class="proj-tags"><span class="pt">FastAPI</span><span class="pt">SQLAlchemy</span><span class="pt">TiDB</span><span class="pt">Docker</span></div><ul class="proj-feats"><li>JWT authentication and RBAC</li><li>TiDB Cloud over SSL; deployed on Render</li></ul></div></article></div></section><section id="personal"><div class="sh r"><span class="sh-num">04</span><div class="sh-line"></div><h2 class="sh-title">Independent product</h2></div><div class="proj-grid"><article class="proj-card r"><div class="proj-top"><div class="proj-ico">📱</div><a class="proj-live" href="https://play.google.com/store/apps/details?id=com.twinle.app" rel="noopener noreferrer" target="_blank">Google Play ↗</a></div><div class="proj-body"><h3 class="proj-name">Twinle — Social Contact Management</h3><p class="proj-desc">Independently designed, developed and published on Google Play, reaching over 1,000 users.</p><div class="proj-tags"><span class="pt">React Native</span><span class="pt">Android</span></div><ul class="proj-feats"><li>Digital contact cards and QR-code sharing</li><li>Contact organization and social profile integration</li><li>Full product ownership from idea to launch</li></ul></div></article><article class="proj-card r"><div class="proj-top"><div class="proj-ico">⚙</div></div><div class="proj-body"><h3 class="proj-name">Payslip Automation Tool — Freelance</h3><p class="proj-desc">Built for SK Engineering Services.</p><div class="proj-tags"><span class="pt">Python</span><span class="pt">pandas</span><span class="pt">Tkinter</span><span class="pt">PyAutoGUI</span></div><ul class="proj-feats"><li>Send formatted payslips from Excel via WhatsApp</li><li>Resumable runs with SENT/FAILED status and timestamps</li></ul></div></article></div></section><section id="education"><div class="sh r"><span class="sh-num">05</span><div class="sh-line"></div><h2 class="sh-title">Education &amp; certification</h2></div><div class="skills-grid"><div class="sk-card"><h3 class="proj-name">B.E. Aeronautical Engineering</h3><p>Mohamed Sathak Engineering College · Anna University · 2017–2021</p></div><div class="sk-card"><h3 class="proj-name">Python Programming Certification</h3><p>Computer Science Corporation (CSC)</p></div></div></section>
+<section id="projects"><div class="sh r"><span class="sh-num">03</span><div class="sh-line"></div><h2 class="sh-title">Independent AI &amp; backend projects</h2></div><div class="proj-grid"><article class="proj-card r"><div class="proj-top"><div class="proj-ico">AI</div></div><div class="proj-body"><h3 class="proj-name">AI Job Hunting Copilot</h3><p class="proj-desc">Coordinator-led multi-agent job search platform.</p><div class="proj-tags"><span class="pt">LangGraph</span><span class="pt">FastAPI</span><span class="pt">Celery</span><span class="pt">pgvector</span><span class="pt">Redis</span></div><ul class="proj-feats"><li>Specialized agents for job search, resume tailoring, scoring, research and interview preparation</li><li>Multi-provider LLM routing with fallback and SSE streaming</li><li>Background collection, JWT/RBAC and evidence-based resume generation</li></ul></div></article><article class="proj-card r"><div class="proj-top"><div class="proj-ico">MCP</div><a class="proj-live" href="https://github.com/Abusalman-alhaj/mcp-guardian" rel="noopener noreferrer" target="_blank">GitHub ↗</a></div><div class="proj-body"><h3 class="proj-name">MCP Guardian</h3><p class="proj-desc">Human-in-the-loop approval proxy for MCP tool calls.</p><div class="proj-tags"><span class="pt">Python</span><span class="pt">asyncio</span><span class="pt">PySide6</span><span class="pt">MCP</span></div><ul class="proj-feats"><li>Local stdio proxy with explicit Allow or Block decisions</li><li>JSON-RPC request matching using asyncio futures</li><li>Fail-closed timeout and shutdown; append-only JSONL audit log</li></ul></div></article><article class="proj-card r"><div class="proj-top"><div class="proj-ico">CRM</div><a class="proj-live" href="https://github.com/Abusalman-alhaj/ai-first-crm-hcp" rel="noopener noreferrer" target="_blank">GitHub ↗</a></div><div class="proj-body"><h3 class="proj-name">AI-First CRM — HCP Interaction System</h3><p class="proj-desc">Conversational CRM for healthcare professional interactions.</p><div class="proj-tags"><span class="pt">LangGraph</span><span class="pt">FastAPI</span><span class="pt">Groq</span><span class="pt">PostgreSQL</span><span class="pt">React</span></div><ul class="proj-feats"><li>Five agent tools for logging, editing, summaries, next actions and reminders</li><li>Intent detection and structured extraction with read-only React UI</li></ul></div></article><article class="proj-card r"><div class="proj-top"><div class="proj-ico">API</div><a class="proj-live" href="https://hireme-75o8.onrender.com/docs" rel="noopener noreferrer" target="_blank">Live API ↗</a></div><div class="proj-body"><h3 class="proj-name">HireMe API</h3><p class="proj-desc">Job application management backend.</p><div class="proj-tags"><span class="pt">FastAPI</span><span class="pt">SQLAlchemy</span><span class="pt">TiDB</span><span class="pt">Docker</span></div><ul class="proj-feats"><li>JWT authentication and RBAC</li><li>TiDB Cloud over SSL; deployed on Render</li></ul></div></article></div></section><section id="personal"><div class="sh r"><span class="sh-num">04</span><div class="sh-line"></div><h2 class="sh-title">Independent product</h2></div><div class="proj-grid"><article class="proj-card r"><div class="proj-top"><div class="proj-ico">RN</div><a class="proj-live" href="https://play.google.com/store/apps/details?id=com.twinle.app" rel="noopener noreferrer" target="_blank">Google Play ↗</a></div><div class="proj-body"><h3 class="proj-name">Twinle — Social Contact Management</h3><p class="proj-desc">Independently designed, developed and published on Google Play, reaching over 1,000 users.</p><div class="proj-tags"><span class="pt">React Native</span><span class="pt">Android</span></div><ul class="proj-feats"><li>Digital contact cards and QR-code sharing</li><li>Contact organization and social profile integration</li><li>Full product ownership from idea to launch</li></ul></div></article><article class="proj-card r"><div class="proj-top"><div class="proj-ico">PY</div></div><div class="proj-body"><h3 class="proj-name">Payslip Automation Tool — Freelance</h3><p class="proj-desc">Built for SK Engineering Services.</p><div class="proj-tags"><span class="pt">Python</span><span class="pt">pandas</span><span class="pt">Tkinter</span><span class="pt">PyAutoGUI</span></div><ul class="proj-feats"><li>Send formatted payslips from Excel via WhatsApp</li><li>Resumable runs with SENT/FAILED status and timestamps</li></ul></div></article></div></section><section id="education"><div class="sh r"><span class="sh-num">05</span><div class="sh-line"></div><h2 class="sh-title">Education &amp; certification</h2></div><div class="skills-grid"><div class="sk-card"><h3 class="proj-name">B.E. Aeronautical Engineering</h3><p>Mohamed Sathak Engineering College · Anna University · 2017–2021</p></div><div class="sk-card"><h3 class="proj-name">Python Programming Certification</h3><p>Computer Science Corporation (CSC)</p></div></div></section>
 <!-- WHY HIRE -->
 <!-- FEATURED ENGINEERING HIGHLIGHTS -->
 <!-- CURRENTLY BUILDING -->
@@ -930,34 +955,34 @@ footer{
 </div>
 <div class="contact-links r">
 <a class="cl" href="mailto:abusalman2376@gmail.com">
-<div class="cl-ico">✉️</div>
+<div class="cl-ico">@</div>
 <div><div class="cl-lbl">Email</div><div class="cl-val">abusalman2376@gmail.com</div></div>
 </a>
 <a class="cl" href="tel:+919789689001">
-<div class="cl-ico">📞</div>
+<div class="cl-ico">Tel</div>
 <div><div class="cl-lbl">Phone / WhatsApp</div><div class="cl-val">+91 97896 89001</div></div>
 </a>
 <a class="cl" download="" href="/AbusalmanAlhaj.pdf">
-<div class="cl-ico">📄</div>
+<div class="cl-ico">CV</div>
 <div>
 <div class="cl-lbl">Resume</div>
 <div class="cl-val">Download PDF</div>
 </div>
 </a>
 <a class="cl" href="https://www.linkedin.com/in/abusalman-alhaj-a351841bb/" rel="noopener noreferrer" target="_blank">
-<div class="cl-ico">💼</div>
+<div class="cl-ico">in</div>
 <div><div class="cl-lbl">LinkedIn</div><div class="cl-val">linkedin.com/in/abusalman-alhaj</div></div>
 </a>
 <a class="cl" href="https://github.com/Abusalman-alhaj" rel="noopener noreferrer" target="_blank">
-<div class="cl-ico">⚙️</div>
+<div class="cl-ico">Git</div>
 <div><div class="cl-lbl">GitHub</div><div class="cl-val">github.com/Abusalman-alhaj</div></div>
 </a>
 <a class="cl" href="https://play.google.com/store/apps/details?id=com.twinle.app" rel="noopener noreferrer" target="_blank">
-<div class="cl-ico">📱</div>
+<div class="cl-ico">RN</div>
 <div><div class="cl-lbl">Twinle</div><div class="cl-val">com.twinle.app</div></div>
 </a>
 <a class="cl" href="https://hireme-75o8.onrender.com/docs" rel="noopener noreferrer" target="_blank">
-<div class="cl-ico">⚡</div>
+<div class="cl-ico">API</div>
 <div><div class="cl-lbl">Live API Demo</div><div class="cl-val">hireme-75o8.onrender.com/docs</div></div>
 </a>
 </div>
@@ -966,7 +991,7 @@ footer{
 <!-- FOOTER -->
 <footer>
 <div class="f-logo">ABUSALMAN ALHAJ</div>
-<div style="font-size:10px;letter-spacing:.5px">Agentic AI Engineer · Python Backend Engineer · 🌍 Available Worldwide · Visa Sponsorship Required Where Applicable</div>
+<div style="font-size:10px;letter-spacing:.5px">Agentic AI Engineer · Python Backend Engineer · Open to Relocation · Sponsorship Required</div>
 <div class="f-status"><span class="blink"></span> Available for opportunities</div>
 </footer>
 <script>function updateExperience(){const now=new Date();const total=Math.max(0,(now.getFullYear()-2023)*12+now.getMonth()-1);const years=Math.floor(total/12),months=total%12;const label=[years?`${years} year${years===1?'':'s'}`:'',months?`${months} month${months===1?'':'s'}`:''].filter(Boolean).join(' ')||'0 months';document.querySelectorAll('.exp-years').forEach(e=>e.textContent=label);}
